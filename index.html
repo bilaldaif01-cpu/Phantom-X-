@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="Live XAUUSD Gold price, signals, news and market analysis / سعر الذهب XAUUSD المباشر، الإشارات والأخبار وتحليل السوق">
+<title>SNIPER GOLD | XAUUSD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09090b;
+  --panel:#101012;
+  --panel-border:#292923;
+  --gold:#d9ae48;
+  --gold-soft:#e4bf65;
+  --gold-deep:#b9913b;
+  --text:#f5f5f0;
+  --muted:#9d9c95;
+  --muted-2:#7a796f;
+  --buy-bg:#193c25; --buy-fg:#6ee69a;
+  --sell-bg:#4a2020; --sell-fg:#ff8585;
+  --live:#6ee69a;
+  --font-display:'Sora',sans-serif;
+  --font-body:'Inter',sans-serif;
+}
+html[dir="rtl"]{
+  --font-display:'Cairo',sans-serif;
+  --font-body:'Tajawal',sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand,.mark,.direction,.demo,.pill,.impact,.stats b,.price strong{font-family:var(--font-display)}
+a{color:inherit;text-decoration:none}
+html[dir="rtl"] .levels{direction:ltr}
+html[dir="rtl"] .levels .level{direction:rtl}
+html[dir="rtl"] .table table{direction:rtl}
+
+/* ---- Nav ---- */
+.nav{position:sticky;top:0;z-index:20;background:#09090bf2;backdrop-filter:blur(8px);border-bottom:1px solid var(--panel-border)}
+.navin{max-width:1180px;margin:auto;min-height:68px;display:flex;align-items:center;gap:22px;padding:10px 18px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:15px;letter-spacing:.01em;display:flex;align-items:center}
+.brand b{color:var(--gold);font-weight:800}
+.mark{width:34px;height:34px;border:1px solid var(--gold);border-radius:10px;display:inline-grid;place-items:center;color:var(--gold);margin-inline-end:9px;font-weight:800;font-size:15px}
+.links{margin-inline-start:auto;display:flex;gap:20px;font-size:13px;color:#a8a79f;font-weight:500}
+.links a{transition:color .15s}
+.links a:hover{color:var(--gold-soft)}
+.navctrls{display:flex;align-items:center;gap:10px}
+.clock{font-size:11px;color:#8f8e86;border:1px solid var(--panel-border);border-radius:99px;padding:7px 12px;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.clock .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none}
+.langsw{display:flex;border:1px solid var(--panel-border);border-radius:99px;padding:3px;gap:2px}
+.langsw button{border:0;background:transparent;color:#9a998f;font-size:11px;font-weight:700;padding:6px 11px;border-radius:99px;cursor:pointer;font-family:var(--font-body);transition:.15s}
+.langsw button.active{background:var(--gold);color:#09090b}
+.pill{font-size:10px;border:1px solid #4d3c17;border-radius:99px;padding:6px 10px;color:var(--gold-soft);font-weight:700;letter-spacing:.04em}
+
+/* ---- Layout ---- */
+.container{max-width:1180px;margin:auto;padding:48px 18px}
+.hero{display:grid;grid-template-columns:1.35fr .75fr;gap:44px;align-items:center;padding:38px 0 66px}
+.eyebrow{font-size:10.5px;letter-spacing:.18em;color:var(--gold-deep);font-weight:800;text-transform:uppercase}
+.hero h1,.page h1{font-family:var(--font-display);font-weight:800;font-size:clamp(42px,6.4vw,72px);line-height:1.02;letter-spacing:-.03em;margin:16px 0 18px}
+html[dir="rtl"] .hero h1,html[dir="rtl"] .page h1{letter-spacing:0}
+.hero h1 em,.page h1 em{color:var(--gold);font-style:normal}
+.hero p,.lead{color:var(--muted);line-height:1.75;max-width:640px;font-size:15.5px}
+.actions{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.btn{border:1px solid #33332e;border-radius:10px;padding:13px 18px;font-weight:700;font-size:13.5px;font-family:var(--font-body);display:inline-block;transition:.15s;cursor:pointer}
+.btn:hover{border-color:#4a4a42}
+.primary{background:var(--gold);color:#09090b;border-color:var(--gold)}
+.primary:hover{background:var(--gold-soft)}
+
+.price,.signal,.card,.quick a,.analysis>div{border:1px solid var(--panel-border);background:var(--panel);border-radius:18px;padding:24px}
+.price{border-color:#3a311d;background:linear-gradient(155deg,#181409,#0d0d0e)}
+.price strong{font-size:42px;font-weight:800;display:block;margin:22px 0 6px;letter-spacing:-.02em;transition:color .3s}
+.price strong.flash-up{color:var(--live)}
+.price strong.flash-down{color:#ff8585}
+.demo{font-size:9.5px;border:1px solid #594820;color:var(--gold-soft);padding:5px 9px;border-radius:99px;font-weight:700;letter-spacing:.03em}
+.demo.live{border-color:#1f4a2c;color:var(--live)}
+.row,.sighead,.section{display:flex;justify-content:space-between;align-items:center}
+.status{margin-top:26px;color:#a29f92;font-size:10.5px;display:flex;align-items:center;letter-spacing:.03em}
+.dot{display:inline-block;width:7px;height:7px;background:var(--gold-soft);border-radius:50%;margin-inline-end:7px}
+.dot.live{background:var(--live);box-shadow:0 0 0 0 rgba(110,230,154,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(110,230,154,.5)}70%{box-shadow:0 0 0 6px rgba(110,230,154,0)}100%{box-shadow:0 0 0 0 rgba(110,230,154,0)}}
+
+.section{margin:26px 0 16px;align-items:end;flex-wrap:wrap;gap:10px}
+.section h2{margin:5px 0;font-size:28px;font-weight:800;font-family:var(--font-display)}
+.goldlink{color:var(--gold-soft);font-size:12.5px;font-weight:600}
+.direction{font-size:12px;font-weight:800;padding:6px 10px;border-radius:7px;margin-inline-end:8px;letter-spacing:.02em}
+.buy{background:var(--buy-bg);color:var(--buy-fg)}
+.sell{background:var(--sell-bg);color:var(--sell-fg)}
+
+.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+.level{background:#0a0a0c;border:1px solid #25251f;padding:14px 12px;border-radius:11px}
+.level span{display:block;color:#7d7c73;font-size:9px;letter-spacing:.05em;text-transform:uppercase}
+.level b{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+.meta{color:#8f8e86;font-size:11px;margin-top:18px;line-height:1.8}
+.meta b{color:var(--gold-soft)}
+.note,.card p,.analysis p{color:#8f8e87;font-size:12.5px;line-height:1.7}
+
+.quick,.news,.analysis,.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.quick{margin:32px 0 62px}
+.quick a{transition:.15s}
+.quick a:hover{border-color:#4a4a42}
+.quick b{display:block;font-family:var(--font-body);font-weight:700;font-size:14.5px;margin-bottom:5px}
+.quick small{color:#7d7c73;font-size:11.5px}
+.news{margin-top:26px}
+.card h3{font-size:16px;line-height:1.4;font-weight:700;margin:12px 0 8px;font-family:var(--font-body)}
+.card h3 a{transition:color .15s}
+.card h3 a:hover{color:var(--gold-soft)}
+.impact{display:inline-block;font-size:9px;padding:5px 8px;border-radius:5px;font-weight:800;letter-spacing:.03em}
+.high{background:#4b2522;color:#ff8b80}
+.medium{background:#4b3b1c;color:#e8bd62}
+.low{background:#1c3a4b;color:#7fc6e8}
+.box{border-inline-start:2px solid var(--gold-deep);padding-inline-start:10px;color:#a8a79f;font-size:11.5px;margin-top:12px;line-height:1.6}
+.box b{color:#c9c8bf}
+.notice,.disclaimer{margin:26px 0;padding:15px 17px;border:1px solid #3b331e;background:#16130d;color:#b3ab98;border-radius:11px;font-size:12.5px;line-height:1.7}
+.notice.ok{border-color:#1f4a2c;background:#0e1712;color:#a9c9b3}
+.stats{margin:30px 0}
+.stats div{border:1px solid var(--panel-border);background:var(--panel);border-radius:15px;padding:19px}
+.stats b{font-size:26px;color:var(--gold-soft);display:block;font-weight:800}
+.stats span{color:#7d7c73;font-size:10.5px}
+.page{padding-top:58px}
+.analysis{grid-template-columns:repeat(2,1fr);margin-top:26px}
+.analysis h3{color:var(--gold-soft);font-weight:700;margin:0 0 10px;font-size:15px}
+.table{overflow:auto;border:1px solid var(--panel-border);border-radius:15px;margin-top:26px}
+.table table{width:100%;border-collapse:collapse;min-width:740px;background:var(--panel)}
+.table th,.table td{text-align:start;padding:15px;border-bottom:1px solid #24241f;font-size:11.5px}
+.table th{font-size:9px;color:#7d7c73;letter-spacing:.05em;text-transform:uppercase}
+.table tr:last-child td{border-bottom:none}
+.calcta{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+.chartcard{border:1px solid var(--panel-border);background:var(--panel);border-radius:18px;padding:24px;margin-top:26px}
+.chartwrap{position:relative;background:#0a0a0c;border:1px solid #1e1e1a;border-radius:12px;overflow:hidden}
+.chartwrap canvas{display:block;width:100%;height:260px}
+.chartempty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#6b6a62;font-size:12px;text-align:center;padding:20px;pointer-events:none}
+.chartstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.chartstats div{background:#0a0a0c;border:1px solid #25251f;border-radius:11px;padding:12px 14px}
+.chartstats span{display:block;color:#7d7c73;font-size:9px;letter-spacing:.05em;text-transform:uppercase}
+.chartstats b{display:block;margin-top:6px;font-size:15px;font-weight:700;color:var(--gold-soft)}
+@media(max-width:800px){.chartstats{grid-template-columns:1fr}}
+.skeleton{background:linear-gradient(90deg,#141414,#1b1b1b,#141414);background-size:200% 100%;animation:shine 1.4s infinite;border-radius:6px;color:transparent}
+@keyframes shine{0%{background-position:200% 0}100%{background-position:-200% 0}}
+footer{border-top:1px solid #24241f;padding:34px 18px;color:#7d7c73;font-size:11.5px}
+footer .foot{max-width:1180px;margin:auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+footer strong{color:var(--gold);font-family:var(--font-display)}
+footer .foot-note{margin-top:14px;color:#5f5e56}
+
+@media(max-width:800px){
+  .links{display:none}
+  .pill{display:none}
+  .hero{grid-template-columns:1fr}
+  .levels{grid-template-columns:repeat(2,1fr)}
+  .quick,.news,.analysis,.stats{grid-template-columns:1fr}
+  .actions{flex-direction:column}
+  .btn{text-align:center}
+  .container{padding:38px 15px}
+  footer .foot{flex-direction:column;gap:12px}
+  .navin{justify-content:space-between}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="navin">
+    <a class="brand" href="#home"><span class="mark">S</span>SNIPER <b>GOLD</b></a>
+    <nav class="links">
+      <a href="#home" data-i18n="nav.home">Dashboard</a>
+      <a href="#signals" data-i18n="nav.signals">Signals</a>
+      <a href="#news" data-i18n="nav.news">Gold News</a>
+      <a href="#calendar" data-i18n="nav.calendar">Calendar</a>
+      <a href="#analysis" data-i18n="nav.analysis">Analysis</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+    </nav>
+    <div class="navctrls">
+      <span class="clock"><i class="dot"></i><span id="moroccoClock">--:--:--</span></span>
+      <div class="langsw" role="group" aria-label="Language switch">
+        <button type="button" data-lang="en" class="active">EN</button>
+        <button type="button" data-lang="ar">AR</button>
+      </div>
+      <span class="pill" data-i18n="nav.pill">FREE</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section id="home" class="hero">
+    <div>
+      <span class="eyebrow" data-i18n="hero.eyebrow">XAUUSD · GOLD MARKET</span>
+      <h1 data-i18n-html="hero.title">Trade the market.<br><em>Understand the move.</em></h1>
+      <p data-i18n="hero.sub">Live Gold price, market analysis and high-impact news — free, in one place.</p>
+      <div class="actions">
+        <a class="btn primary" href="#signals" data-i18n="hero.cta1">View Latest Signal</a>
+        <a class="btn" href="#news" data-i18n="hero.cta2">Market News</a>
+      </div>
+    </div>
+    <div class="price">
+      <div class="row"><span>XAUUSD</span><span class="demo" id="priceBadge" data-i18n="hero.demoPrice">LOADING</span></div>
+      <strong id="livePrice" class="skeleton">$0,000.00</strong>
+      <span id="priceChange" style="color:#d8b65f" data-i18n="hero.change">Fetching live price…</span>
+      <div class="status"><i class="dot" id="statusDot"></i><span id="marketStatusText" data-i18n="hero.marketStatus">MARKET STATUS · CONNECTING</span></div>
+    </div>
+  </section>
+
+  <div class="section">
+    <div>
+      <span class="eyebrow" data-i18n="latest.eyebrow">LATEST SETUP</span>
+      <h2 data-i18n="latest.title">Gold Signal</h2>
+    </div>
+    <a class="goldlink" href="#signals" data-i18n="latest.link">All signals →</a>
+  </div>
+
+  <section class="signal">
+    <div class="sighead">
+      <div>
+        <span class="eyebrow" data-i18n="signalCard.eyebrow">LATEST XAUUSD SIGNAL</span>
+        <h2><span class="direction buy" data-i18n="common.buy">BUY</span> <span data-i18n="common.gold">GOLD</span></h2>
+      </div>
+      <span class="demo" data-i18n="signalCard.active">EXAMPLE · ILLUSTRATIVE</span>
+    </div>
+    <div class="levels">
+      <div class="level"><span data-i18n="levels.entry">ENTRY</span><b><span data-i18n="common.example">Example</span>: 3,345</b></div>
+      <div class="level"><span data-i18n="levels.sl">STOP LOSS</span><b><span data-i18n="common.example">Example</span>: 3,325</b></div>
+      <div class="level"><span>TP1</span><b><span data-i18n="common.example">Example</span>: 3,365</b></div>
+      <div class="level"><span>TP2</span><b><span data-i18n="common.example">Example</span>: 3,390</b></div>
+      <div class="level"><span>TP3</span><b><span data-i18n="common.example">Example</span>: 3,420</b></div>
+    </div>
+    <div class="meta" data-i18n-html="signalCard.meta">R:R <b>1:3.75</b> · Confidence <b>78%</b> · Illustrative example</div>
+    <p class="note" data-i18n="signalCard.note">This is a formatting example, not a live trading signal or financial advice. Connect a verified signal provider before publishing real setups.</p>
+  </section>
+
+  <section class="chartcard">
+    <div class="sighead" style="margin-bottom:6px">
+      <div>
+        <span class="eyebrow" data-i18n="chart.eyebrow">LIVE SESSION CHART</span>
+        <h2 data-i18n="chart.title">XAUUSD Price</h2>
+      </div>
+      <span class="demo" id="chartBadge" data-i18n="chart.connecting">CONNECTING</span>
+    </div>
+    <p class="note" style="margin:0 0 14px" data-i18n="chart.note">Plots the live spot price sampled every 20 seconds since you opened this page — not historical data.</p>
+    <div class="chartwrap">
+      <canvas id="priceChart" height="260"></canvas>
+      <div class="chartempty" id="chartEmpty" data-i18n="chart.waiting">Waiting for enough live price points…</div>
+    </div>
+    <div class="chartstats">
+      <div><span data-i18n="chart.high">SESSION HIGH</span><b id="chartHigh">—</b></div>
+      <div><span data-i18n="chart.low">SESSION LOW</span><b id="chartLow">—</b></div>
+      <div><span data-i18n="chart.points">DATA POINTS</span><b id="chartPoints">0</b></div>
+    </div>
+  </section>
+
+  <div class="quick">
+    <a href="#news"><b data-i18n="quick.news.t">📰 Important News</b><small data-i18n="quick.news.d">Fed · CPI · NFP · USD</small></a>
+    <a href="#calendar"><b data-i18n="quick.cal.t">📅 Economic Calendar</b><small data-i18n="quick.cal.d">High-impact events</small></a>
+    <a href="#analysis"><b data-i18n="quick.an.t">📊 Daily Analysis</b><small data-i18n="quick.an.d">Structure · levels · scenarios</small></a>
+  </div>
+
+  <section id="signals" class="page">
+    <span class="eyebrow">XAUUSD</span>
+    <h1 data-i18n="signals.title">Trading Signals</h1>
+    <p class="lead" data-i18n="signals.lead">Illustrative example signals showing entry, risk and target levels.</p>
+    <div class="stats">
+      <div><b>3</b><span data-i18n="signals.stat1">Example Signals</span></div>
+      <div><b>66.7%</b><span data-i18n="signals.stat2">Example Win Rate</span></div>
+      <div><b>1:3.6</b><span data-i18n="signals.stat3">Avg Example R:R</span></div>
+    </div>
+    <section class="signal">
+      <div class="sighead">
+        <h2><span class="direction sell" data-i18n="common.sell">SELL</span> <span data-i18n="common.gold">GOLD</span></h2>
+        <span class="demo" data-i18n="signals.tphit">TARGET HIT · EXAMPLE</span>
+      </div>
+      <div class="levels">
+        <div class="level"><span data-i18n="levels.entry">ENTRY</span><b><span data-i18n="common.example">Example</span>: 3,410</b></div>
+        <div class="level"><span>SL</span><b><span data-i18n="common.example">Example</span>: 3,425</b></div>
+        <div class="level"><span>TP1</span><b><span data-i18n="common.example">Example</span>: 3,390</b></div>
+        <div class="level"><span>TP2</span><b><span data-i18n="common.example">Example</span>: 3,370</b></div>
+        <div class="level"><span>TP3</span><b><span data-i18n="common.example">Example</span>: 3,350</b></div>
+      </div>
+    </section>
+  </section>
+
+  <section id="news" class="page">
+    <span class="eyebrow" data-i18n="news.eyebrow">MARKET INTELLIGENCE</span>
+    <h1 data-i18n="news.title">Important Gold News</h1>
+    <p class="lead" data-i18n="news.lead">Live macro and market headlines relevant to XAUUSD, pulled from a financial news feed.</p>
+    <div class="notice" id="newsNotice" data-i18n="news.notice">Loading live headlines…</div>
+    <div class="news" id="newsGrid">
+      <article class="card"><h3 class="skeleton">Loading headline…</h3><p class="skeleton">Loading…</p></article>
+      <article class="card"><h3 class="skeleton">Loading headline…</h3><p class="skeleton">Loading…</p></article>
+      <article class="card"><h3 class="skeleton">Loading headline…</h3><p class="skeleton">Loading…</p></article>
+    </div>
+  </section>
+
+  <section id="calendar" class="page">
+    <span class="eyebrow" data-i18n="cal.eyebrow">MACRO EVENTS</span>
+    <h1 data-i18n="cal.title">Economic Calendar</h1>
+    <p class="lead" data-i18n="cal.lead">Watch the releases that can move gold. Times shown in Morocco time (GMT+1).</p>
+    <div class="notice" data-i18n="cal.notice">A free, key-less real-time calendar feed isn't available yet — the table below is a formatting example. Use the live calendar link for real data.</div>
+    <div class="table">
+      <table>
+        <tr>
+          <th data-i18n="cal.th.time">TIME (GMT+1 · MOROCCO)</th>
+          <th data-i18n="cal.th.country">COUNTRY</th>
+          <th data-i18n="cal.th.event">EVENT</th>
+          <th data-i18n="cal.th.prev">PREVIOUS</th>
+          <th data-i18n="cal.th.fcst">FORECAST</th>
+          <th data-i18n="cal.th.act">ACTUAL</th>
+          <th data-i18n="cal.th.impact">IMPACT</th>
+        </tr>
+        <tr>
+          <td><span data-i18n="common.example">Example</span> 14:30</td>
+          <td>🇺🇸</td>
+          <td><b>CPI</b></td>
+          <td data-i18n="common.example">Example</td>
+          <td data-i18n="common.example">Example</td>
+          <td>—</td>
+          <td><span class="impact high" data-i18n="common.high">HIGH</span></td>
+        </tr>
+        <tr>
+          <td><span data-i18n="common.example">Example</span> 14:30</td>
+          <td>🇺🇸</td>
+          <td><b data-i18n="cal.claims">Initial Jobless Claims</b></td>
+          <td data-i18n="common.example">Example</td>
+          <td data-i18n="common.example">Example</td>
+          <td>—</td>
+          <td><span class="impact medium" data-i18n="common.medium">MEDIUM</span></td>
+        </tr>
+        <tr>
+          <td><span data-i18n="common.example">Example</span> 20:00</td>
+          <td>🇺🇸</td>
+          <td><b data-i18n="cal.fomc">FOMC / Fed Event</b></td>
+          <td data-i18n="common.example">Example</td>
+          <td data-i18n="common.example">Example</td>
+          <td>—</td>
+          <td><span class="impact high" data-i18n="common.high">HIGH</span></td>
+        </tr>
+      </table>
+    </div>
+    <div class="calcta">
+      <p class="note" style="margin:0" data-i18n="cal.ctaNote">For real-time release times and actual values, open a live economic calendar.</p>
+      <a class="btn primary" href="https://www.investing.com/economic-calendar/" target="_blank" rel="noopener" data-i18n="cal.ctaBtn">Open Live Calendar ↗</a>
+    </div>
+  </section>
+
+  <section id="analysis" class="page">
+    <span class="eyebrow" data-i18n="an.eyebrow">XAUUSD MARKET MAP</span>
+    <h1 data-i18n="an.title">Daily Gold Analysis</h1>
+    <p class="lead" data-i18n="an.lead">A structured framework for reading the gold market.</p>
+    <div class="analysis">
+      <div><h3 data-i18n="an.struct.t">Market Structure</h3><p data-i18n="an.struct.d">Example: Price is evaluated around key intraday and higher-timeframe levels.</p></div>
+      <div><h3 data-i18n="an.sup.t">Key Support</h3><p data-i18n-html="an.sup.d">3,300 · 3,280 · 3,250<br>EXAMPLE LEVELS</p></div>
+      <div><h3 data-i18n="an.res.t">Key Resistance</h3><p data-i18n-html="an.res.d">3,365 · 3,400 · 3,430<br>EXAMPLE LEVELS</p></div>
+      <div><h3 data-i18n="an.bull.t">Bullish Scenario</h3><p data-i18n="an.bull.d">Example: A sustained breakout and retest above resistance could improve bullish structure.</p></div>
+      <div><h3 data-i18n="an.bear.t">Bearish Scenario</h3><p data-i18n="an.bear.d">Example: Failure at resistance followed by a lower-low structure could increase downside pressure.</p></div>
+      <div><h3 data-i18n="an.note.t">Analyst Note</h3><p data-i18n="an.note.d">Combine price action with macro context, liquidity and disciplined risk management.</p></div>
+    </div>
+  </section>
+
+  <section id="about" class="page">
+    <span class="eyebrow" data-i18n="about.eyebrow">ABOUT</span>
+    <h1 data-i18n="about.title">Sniper Gold, simplified.</h1>
+    <p class="lead" data-i18n="about.lead">SNIPER GOLD is a free educational platform focused on XAUUSD market structure, trading setups and high-impact macro news.</p>
+    <div class="disclaimer"><b data-i18n="about.riskTitle">Risk disclaimer</b><br><span data-i18n="about.riskBody">Trading financial markets involves substantial risk. Past performance does not guarantee future results. SNIPER GOLD does not provide guaranteed returns or personalized financial advice. The gold price on this page is a live market quote for informational purposes; signal examples are illustrative only.</span></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <div><strong>SNIPER GOLD</strong><br><span data-i18n="footer.tag">Live XAUUSD market insights & educational signal examples.</span></div>
+    <div data-i18n="footer.contact">Telegram · Instagram · Email</div>
+  </div>
+  <div class="foot-note" data-i18n="footer.note">Gold price is a live market quote. Signals and calendar entries marked "Example" are illustrative formatting only, not financial advice.</div>
+</footer>
+
+<script>
+/* ---------------- Translations ---------------- */
+const translations = {
+  en: {
+    "nav.home":"Dashboard","nav.signals":"Signals","nav.news":"Gold News","nav.calendar":"Calendar","nav.analysis":"Analysis","nav.about":"About","nav.pill":"FREE",
+    "hero.eyebrow":"XAUUSD · GOLD MARKET",
+    "hero.title":"Trade the market.<br><em>Understand the move.</em>",
+    "hero.sub":"Live Gold price, market analysis and high-impact news — free, in one place.",
+    "hero.cta1":"View Latest Signal","hero.cta2":"Market News",
+    "hero.demoPrice":"LOADING","hero.change":"Fetching live price…","hero.marketStatus":"MARKET STATUS · CONNECTING",
+    "latest.eyebrow":"LATEST SETUP","latest.title":"Gold Signal","latest.link":"All signals →",
+    "signalCard.eyebrow":"LATEST XAUUSD SIGNAL","signalCard.active":"EXAMPLE · ILLUSTRATIVE",
+    "signalCard.meta":"R:R <b>1:3.75</b> · Confidence <b>78%</b> · Illustrative example",
+    "signalCard.note":"This is a formatting example, not a live trading signal or financial advice. Connect a verified signal provider before publishing real setups.",
+    "levels.entry":"ENTRY","levels.sl":"STOP LOSS",
+    "common.buy":"BUY","common.sell":"SELL","common.gold":"GOLD","common.example":"Example",
+    "common.high":"HIGH","common.medium":"MEDIUM","common.low":"LOW","common.today":"Today","common.yesterday":"Yesterday",
+    "common.bullish":"BULLISH","common.bearish":"BEARISH","common.neutral":"NEUTRAL",
+    "quick.news.t":"📰 Important News","quick.news.d":"Fed · CPI · NFP · USD",
+    "quick.cal.t":"📅 Economic Calendar","quick.cal.d":"High-impact events",
+    "quick.an.t":"📊 Daily Analysis","quick.an.d":"Structure · levels · scenarios",
+    "chart.eyebrow":"LIVE SESSION CHART","chart.title":"XAUUSD Price",
+    "chart.connecting":"CONNECTING","chart.live":"LIVE","chart.offline":"OFFLINE",
+    "chart.note":"Plots the live spot price sampled every 20 seconds since you opened this page — not historical data.",
+    "chart.waiting":"Waiting for enough live price points…",
+    "chart.high":"SESSION HIGH","chart.low":"SESSION LOW","chart.points":"DATA POINTS",
+    "signals.title":"Trading Signals","signals.lead":"Illustrative example signals showing entry, risk and target levels.",
+    "signals.stat1":"Example Signals","signals.stat2":"Example Win Rate","signals.stat3":"Avg Example R:R","signals.tphit":"TARGET HIT · EXAMPLE",
+    "news.eyebrow":"MARKET INTELLIGENCE","news.title":"Important Gold News",
+    "news.lead":"Live macro and market headlines relevant to XAUUSD, pulled from a financial news feed.",
+    "news.notice":"Loading live headlines…",
+    "news.liveOk":"LIVE — headlines from Investing.com's commodities feed. Shown in their original language.",
+    "news.liveFail":"Live feed unavailable right now — showing example headlines instead.",
+    "news.readMore":"Read full article ↗","news.source":"Source",
+    "cal.eyebrow":"MACRO EVENTS","cal.title":"Economic Calendar",
+    "cal.lead":"Watch the releases that can move gold. Times shown in Morocco time (GMT+1).",
+    "cal.notice":"A free, key-less real-time calendar feed isn't available yet — the table below is a formatting example. Use the live calendar link for real data.",
+    "cal.th.time":"TIME (GMT+1 · MOROCCO)","cal.th.country":"COUNTRY","cal.th.event":"EVENT",
+    "cal.th.prev":"PREVIOUS","cal.th.fcst":"FORECAST","cal.th.act":"ACTUAL","cal.th.impact":"IMPACT",
+    "cal.claims":"Initial Jobless Claims","cal.fomc":"FOMC / Fed Event",
+    "cal.ctaNote":"For real-time release times and actual values, open a live economic calendar.",
+    "cal.ctaBtn":"Open Live Calendar ↗",
+    "an.eyebrow":"XAUUSD MARKET MAP","an.title":"Daily Gold Analysis",
+    "an.lead":"A structured framework for reading the gold market.",
+    "an.struct.t":"Market Structure","an.struct.d":"Example: Price is evaluated around key intraday and higher-timeframe levels.",
+    "an.sup.t":"Key Support","an.sup.d":"3,300 · 3,280 · 3,250<br>EXAMPLE LEVELS",
+    "an.res.t":"Key Resistance","an.res.d":"3,365 · 3,400 · 3,430<br>EXAMPLE LEVELS",
+    "an.bull.t":"Bullish Scenario","an.bull.d":"Example: A sustained breakout and retest above resistance could improve bullish structure.",
+    "an.bear.t":"Bearish Scenario","an.bear.d":"Example: Failure at resistance followed by a lower-low structure could increase downside pressure.",
+    "an.note.t":"Analyst Note","an.note.d":"Combine price action with macro context, liquidity and disciplined risk management.",
+    "about.eyebrow":"ABOUT","about.title":"Sniper Gold, simplified.",
+    "about.lead":"SNIPER GOLD is a free educational platform focused on XAUUSD market structure, trading setups and high-impact macro news.",
+    "about.riskTitle":"Risk disclaimer",
+    "about.riskBody":"Trading financial markets involves substantial risk. Past performance does not guarantee future results. SNIPER GOLD does not provide guaranteed returns or personalized financial advice. The gold price on this page is a live market quote for informational purposes; signal examples are illustrative only.",
+    "footer.tag":"Live XAUUSD market insights & educational signal examples.","footer.contact":"Telegram · Instagram · Email",
+    "footer.note":"Gold price is a live market quote. Signals and calendar entries marked \"Example\" are illustrative formatting only, not financial advice."
+  },
+  ar: {
+    "nav.home":"الرئيسية","nav.signals":"الإشارات","nav.news":"أخبار الذهب","nav.calendar":"التقويم الاقتصادي","nav.analysis":"التحليل","nav.about":"من نحن","nav.pill":"مجاني",
+    "hero.eyebrow":"XAUUSD · سوق الذهب",
+    "hero.title":"تداول السوق.<br><em>افهم الحركة.</em>",
+    "hero.sub":"سعر الذهب مباشر، تحليل للسوق وأخبار عالية التأثير — مجانًا في مكان واحد.",
+    "hero.cta1":"شاهد آخر إشارة","hero.cta2":"أخبار السوق",
+    "hero.demoPrice":"جارٍ التحميل","hero.change":"جارٍ جلب السعر المباشر…","hero.marketStatus":"حالة السوق · جارٍ الاتصال",
+    "latest.eyebrow":"آخر إعداد","latest.title":"إشارة الذهب","latest.link":"جميع الإشارات ←",
+    "signalCard.eyebrow":"آخر إشارة XAUUSD","signalCard.active":"مثال توضيحي",
+    "signalCard.meta":"نسبة المخاطرة/العائد <b>1:3.75</b> · مستوى الثقة <b>78%</b> · مثال توضيحي",
+    "signalCard.note":"هذا مثال توضيحي للتنسيق فقط، وليس إشارة تداول مباشرة أو استشارة مالية. يُستبدل بمزود إشارات موثّق قبل نشر إعدادات فعلية.",
+    "levels.entry":"سعر الدخول","levels.sl":"وقف الخسارة",
+    "common.buy":"شراء","common.sell":"بيع","common.gold":"الذهب","common.example":"مثال",
+    "common.high":"مرتفع","common.medium":"متوسط","common.low":"منخفض","common.today":"اليوم","common.yesterday":"أمس",
+    "common.bullish":"صعودي","common.bearish":"هبوطي","common.neutral":"محايد",
+    "quick.news.t":"📰 أخبار مهمة","quick.news.d":"الفيدرالي · التضخم · التوظيف · الدولار",
+    "quick.cal.t":"📅 التقويم الاقتصادي","quick.cal.d":"أحداث عالية التأثير",
+    "quick.an.t":"📊 التحليل اليومي","quick.an.d":"البنية · المستويات · السيناريوهات",
+    "chart.eyebrow":"مخطط الجلسة المباشر","chart.title":"سعر XAUUSD",
+    "chart.connecting":"جارٍ الاتصال","chart.live":"مباشر","chart.offline":"غير متصل",
+    "chart.note":"يعرض السعر اللحظي المُسجَّل كل 20 ثانية منذ فتحك لهذه الصفحة — وليس بيانات تاريخية.",
+    "chart.waiting":"في انتظار نقاط كافية من السعر المباشر…",
+    "chart.high":"أعلى سعر بالجلسة","chart.low":"أدنى سعر بالجلسة","chart.points":"عدد النقاط",
+    "signals.title":"إشارات التداول","signals.lead":"إشارات توضيحية تُظهر مستويات الدخول والمخاطرة والأهداف.",
+    "signals.stat1":"إشارات توضيحية","signals.stat2":"نسبة الربح التوضيحية","signals.stat3":"متوسط المخاطرة/العائد","signals.tphit":"تحقق الهدف · مثال",
+    "news.eyebrow":"ذكاء السوق","news.title":"أخبار الذهب المهمة",
+    "news.lead":"عناوين مباشرة للأخبار الاقتصادية والسوقية المتعلقة بـ XAUUSD، مأخوذة من مصدر إخباري مالي.",
+    "news.notice":"جارٍ تحميل العناوين المباشرة…",
+    "news.liveOk":"مباشر — العناوين من موجز Investing.com للسلع، معروضة بلغتها الأصلية.",
+    "news.liveFail":"التغذية المباشرة غير متاحة حاليًا — يتم عرض عناوين توضيحية بدلاً منها.",
+    "news.readMore":"قراءة المقال كاملاً ↗","news.source":"المصدر",
+    "cal.eyebrow":"أحداث اقتصادية كبرى","cal.title":"التقويم الاقتصادي",
+    "cal.lead":"تابع الإصدارات التي قد تحرك الذهب. الأوقات موضّحة بتوقيت المغرب (GMT+1).",
+    "cal.notice":"لا يتوفر حاليًا مصدر مجاني بدون مفتاح للتقويم الاقتصادي بالوقت الفعلي — الجدول أدناه مثال توضيحي للتنسيق فقط. استخدم رابط التقويم المباشر للبيانات الحقيقية.",
+    "cal.th.time":"التوقيت (GMT+1 · المغرب)","cal.th.country":"الدولة","cal.th.event":"الحدث",
+    "cal.th.prev":"السابق","cal.th.fcst":"المتوقع","cal.th.act":"الفعلي","cal.th.impact":"التأثير",
+    "cal.claims":"طلبات إعانة البطالة الأولية","cal.fomc":"اجتماع الفيدرالي (FOMC)",
+    "cal.ctaNote":"للحصول على أوقات الإصدار والقيم الفعلية بالوقت الحقيقي، افتح تقويمًا اقتصاديًا مباشرًا.",
+    "cal.ctaBtn":"فتح التقويم المباشر ↗",
+    "an.eyebrow":"خريطة سوق XAUUSD","an.title":"التحليل اليومي للذهب",
+    "an.lead":"إطار عمل منظم لقراءة سوق الذهب.",
+    "an.struct.t":"بنية السوق","an.struct.d":"مثال: يتم تقييم السعر حول مستويات رئيسية على الأطر الزمنية القصيرة والكبرى.",
+    "an.sup.t":"مستويات الدعم الرئيسية","an.sup.d":"3,300 · 3,280 · 3,250<br>مستويات توضيحية",
+    "an.res.t":"مستويات المقاومة الرئيسية","an.res.d":"3,365 · 3,400 · 3,430<br>مستويات توضيحية",
+    "an.bull.t":"السيناريو الصعودي","an.bull.d":"مثال: اختراق مستمر وإعادة اختبار فوق المقاومة قد يعزز البنية الصعودية.",
+    "an.bear.t":"السيناريو الهبوطي","an.bear.d":"مثال: فشل عند المقاومة يليه تشكّل قمم وقيعان أدنى قد يزيد الضغط الهبوطي.",
+    "an.note.t":"ملاحظة المحلل","an.note.d":"اجمع بين حركة السعر والسياق الاقتصادي الكلي والسيولة وإدارة مخاطر منضبطة.",
+    "about.eyebrow":"من نحن","about.title":"سنايبر جولد، ببساطة.",
+    "about.lead":"SNIPER GOLD منصة تعليمية مجانية تركّز على بنية سوق XAUUSD، إعدادات التداول، والأخبار الاقتصادية عالية التأثير.",
+    "about.riskTitle":"إخلاء المسؤولية",
+    "about.riskBody":"تداول الأسواق المالية ينطوي على مخاطر كبيرة. الأداء السابق لا يضمن نتائج مستقبلية. SNIPER GOLD لا تقدّم عوائد مضمونة أو استشارة مالية شخصية. سعر الذهب في هذه الصفحة هو سعر سوقي مباشر لأغراض إعلامية فقط؛ أمثلة الإشارات توضيحية فقط.",
+    "footer.tag":"رؤى مباشرة لسوق XAUUSD وأمثلة إشارات تعليمية.","footer.contact":"تيليجرام · إنستغرام · بريد إلكتروني",
+    "footer.note":"سعر الذهب هو سعر سوقي مباشر. عناصر الإشارات والتقويم المُعلَّمة بـ\"مثال\" هي تنسيق توضيحي فقط، وليست استشارة مالية."
+  }
+};
+
+let currentLang = 'en';
+
+function applyLang(lang){
+  currentLang = lang;
+  const dict = translations[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(dict[key] !== undefined) el.textContent = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{
+    const key = el.getAttribute('data-i18n-html');
+    if(dict[key] !== undefined) el.innerHTML = dict[key];
+  });
+  document.querySelectorAll('.langsw button').forEach(b=>{
+    b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+  });
+  try{ localStorage.setItem('gs_lang', lang); }catch(e){}
+  // re-render dynamic bits that depend on language
+  if(window.__lastNewsNoticeState) setNewsNotice(window.__lastNewsNoticeState);
+  if(typeof updateChartBadge === 'function' && typeof lastPrice !== 'undefined') updateChartBadge(lastPrice !== null);
+}
+
+document.querySelectorAll('.langsw button').forEach(btn=>{
+  btn.addEventListener('click', ()=> applyLang(btn.getAttribute('data-lang')));
+});
+
+let initialLang = 'en';
+try{
+  const saved = localStorage.getItem('gs_lang');
+  if(saved === 'ar' || saved === 'en'){
+    initialLang = saved;
+  } else if(navigator.language && navigator.language.toLowerCase().startsWith('ar')){
+    initialLang = 'ar';
+  }
+}catch(e){}
+
+/* ---------------- Morocco clock ---------------- */
+function updateMoroccoClock(){
+  const el = document.getElementById('moroccoClock');
+  if(!el) return;
+  const now = new Date();
+  const fmt = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Africa/Casablanca',
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+  });
+  el.textContent = fmt.format(now) + ' · Morocco (GMT+1)';
+}
+updateMoroccoClock();
+setInterval(updateMoroccoClock, 1000);
+
+/* ---------------- Live gold price (gold-api.com, free, no key, CORS-open) ---------------- */
+let lastPrice = null;
+const priceHistory = []; // {t: Date, p: number}
+const MAX_POINTS = 180; // 180 * 20s ≈ 1 hour session window
+
+function recordPricePoint(price){
+  priceHistory.push({ t: new Date(), p: price });
+  if(priceHistory.length > MAX_POINTS) priceHistory.shift();
+  drawChart();
+  updateChartBadge(true);
+}
+
+function updateChartBadge(isLive){
+  const badge = document.getElementById('chartBadge');
+  if(!badge) return;
+  const dict = translations[currentLang];
+  badge.textContent = isLive ? dict['chart.live'] : dict['chart.offline'];
+  badge.classList.toggle('live', isLive);
+}
+
+function fmtPrice(p){
+  return '$' + p.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+
+function drawChart(){
+  const canvas = document.getElementById('priceChart');
+  const emptyEl = document.getElementById('chartEmpty');
+  const highEl = document.getElementById('chartHigh');
+  const lowEl = document.getElementById('chartLow');
+  const pointsEl = document.getElementById('chartPoints');
+  if(!canvas) return;
+
+  pointsEl.textContent = priceHistory.length;
+
+  if(priceHistory.length < 2){
+    emptyEl.style.display = 'flex';
+    return;
+  }
+  emptyEl.style.display = 'none';
+
+  const dpr = window.devicePixelRatio || 1;
+  const cssWidth = canvas.clientWidth || canvas.parentElement.clientWidth;
+  const cssHeight = 260;
+  canvas.width = cssWidth * dpr;
+  canvas.height = cssHeight * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, cssWidth, cssHeight);
+
+  const prices = priceHistory.map(pt => pt.p);
+  const min = Math.min(...prices);
+  const max = Math.max(...prices);
+  const pad = (max - min) * 0.15 || 1;
+  const yMin = min - pad;
+  const yMax = max + pad;
+
+  highEl.textContent = fmtPrice(max);
+  lowEl.textContent = fmtPrice(min);
+
+  const marginL = 8, marginR = 8, marginT = 14, marginB = 14;
+  const plotW = cssWidth - marginL - marginR;
+  const plotH = cssHeight - marginT - marginB;
+
+  // gridlines
+  ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+  ctx.lineWidth = 1;
+  for(let i = 0; i <= 3; i++){
+    const y = marginT + (plotH / 3) * i;
+    ctx.beginPath();
+    ctx.moveTo(marginL, y);
+    ctx.lineTo(cssWidth - marginR, y);
+    ctx.stroke();
+  }
+
+  function xFor(i){ return marginL + (plotW * i) / (priceHistory.length - 1); }
+  function yFor(p){ return marginT + plotH - ((p - yMin) / (yMax - yMin)) * plotH; }
+
+  // gradient fill under line
+  const grad = ctx.createLinearGradient(0, marginT, 0, marginT + plotH);
+  grad.addColorStop(0, 'rgba(217,174,72,0.28)');
+  grad.addColorStop(1, 'rgba(217,174,72,0)');
+  ctx.beginPath();
+  ctx.moveTo(xFor(0), yFor(priceHistory[0].p));
+  priceHistory.forEach((pt, i) => ctx.lineTo(xFor(i), yFor(pt.p)));
+  ctx.lineTo(xFor(priceHistory.length - 1), marginT + plotH);
+  ctx.lineTo(xFor(0), marginT + plotH);
+  ctx.closePath();
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // line
+  ctx.beginPath();
+  priceHistory.forEach((pt, i) => {
+    const x = xFor(i), y = yFor(pt.p);
+    if(i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.strokeStyle = '#d9ae48';
+  ctx.lineWidth = 2;
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+
+  // last point dot
+  const lastIdx = priceHistory.length - 1;
+  const lx = xFor(lastIdx), ly = yFor(priceHistory[lastIdx].p);
+  ctx.beginPath();
+  ctx.arc(lx, ly, 4, 0, Math.PI * 2);
+  ctx.fillStyle = '#6ee69a';
+  ctx.fill();
+}
+
+window.addEventListener('resize', () => { if(priceHistory.length >= 2) drawChart(); });
+
+function setNewsNotice(state){
+  window.__lastNewsNoticeState = state;
+  const el = document.getElementById('newsNotice');
+  if(!el) return;
+  const dict = translations[currentLang];
+  if(state === 'ok'){
+    el.textContent = dict['news.liveOk'];
+    el.classList.add('ok');
+  } else if(state === 'fail'){
+    el.textContent = dict['news.liveFail'];
+    el.classList.remove('ok');
+  } else {
+    el.textContent = dict['news.notice'];
+    el.classList.remove('ok');
+  }
+}
+
+async function fetchGoldPrice(){
+  const priceEl = document.getElementById('livePrice');
+  const changeEl = document.getElementById('priceChange');
+  const badgeEl = document.getElementById('priceBadge');
+  const statusEl = document.getElementById('marketStatusText');
+  const dotEl = document.getElementById('statusDot');
+  try{
+    const res = await fetch('https://api.gold-api.com/price/XAU', { cache: 'no-store' });
+    if(!res.ok) throw new Error('bad response');
+    const data = await res.json();
+    const price = Number(data.price);
+    if(!isFinite(price)) throw new Error('bad price');
+
+    priceEl.classList.remove('skeleton');
+    priceEl.textContent = '$' + price.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+
+    if(lastPrice !== null){
+      const diff = price - lastPrice;
+      const pct = (diff / lastPrice) * 100;
+      const sign = diff >= 0 ? '+' : '';
+      changeEl.textContent = sign + diff.toFixed(2) + ' (' + sign + pct.toFixed(3) + '%) ' + (currentLang === 'ar' ? '· منذ آخر تحديث' : '· since last update');
+      priceEl.classList.remove('flash-up','flash-down');
+      void priceEl.offsetWidth;
+      priceEl.classList.add(diff >= 0 ? 'flash-up' : 'flash-down');
+    } else {
+      changeEl.textContent = currentLang === 'ar' ? 'سعر السوق اللحظي' : 'Live market spot price';
+    }
+    lastPrice = price;
+    recordPricePoint(price);
+
+    badgeEl.textContent = currentLang === 'ar' ? 'سعر مباشر' : 'LIVE PRICE';
+    badgeEl.classList.add('live');
+    statusEl.textContent = (currentLang === 'ar' ? 'حالة السوق · مباشر' : 'MARKET STATUS · LIVE') + ' · ' + new Date().toLocaleTimeString(currentLang === 'ar' ? 'ar' : 'en-GB', {hour:'2-digit',minute:'2-digit'});
+    dotEl.classList.add('live');
+  }catch(err){
+    priceEl.classList.remove('skeleton');
+    if(priceEl.textContent === '$0,000.00' || priceEl.textContent === ''){
+      priceEl.textContent = '$3,345.00';
+    }
+    changeEl.textContent = currentLang === 'ar' ? 'تعذّر الاتصال بمصدر السعر المباشر — بيانات تقريبية' : 'Could not reach live price feed — showing last known value';
+    badgeEl.textContent = currentLang === 'ar' ? 'غير متصل' : 'OFFLINE';
+    badgeEl.classList.remove('live');
+    statusEl.textContent = currentLang === 'ar' ? 'حالة السوق · غير متصل' : 'MARKET STATUS · OFFLINE';
+    dotEl.classList.remove('live');
+    updateChartBadge(false);
+  }
+}
+fetchGoldPrice();
+setInterval(fetchGoldPrice, 20000);
+
+/* ---------------- Live gold/commodities news (rss2json + Investing.com feed) ---------------- */
+async function fetchGoldNews(){
+  const grid = document.getElementById('newsGrid');
+  setNewsNotice('loading');
+  try{
+    const feedUrl = encodeURIComponent('https://www.investing.com/rss/news_11.rss');
+    const res = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + feedUrl, { cache: 'no-store' });
+    if(!res.ok) throw new Error('bad response');
+    const data = await res.json();
+    if(data.status !== 'ok' || !Array.isArray(data.items) || data.items.length === 0) throw new Error('bad feed');
+
+    const items = data.items.slice(0, 6);
+    grid.innerHTML = '';
+    items.forEach(item=>{
+      const article = document.createElement('article');
+      article.className = 'card';
+      const date = item.pubDate ? new Date(item.pubDate.replace(' ', 'T') + 'Z') : null;
+      const dateStr = date && !isNaN(date) ? date.toLocaleString(currentLang === 'ar' ? 'ar' : 'en-GB', {day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit'}) : '';
+      const source = (data.feed && data.feed.title) ? data.feed.title : 'Investing.com';
+      article.innerHTML =
+        '<span class="impact medium">NEWS</span>' +
+        '<h3><a href="' + item.link + '" target="_blank" rel="noopener">' + escapeHtml(item.title) + '</a></h3>' +
+        '<small>' + escapeHtml(source) + (dateStr ? ' · ' + dateStr : '') + '</small>' +
+        '<div class="box"><a href="' + item.link + '" target="_blank" rel="noopener">' + translations[currentLang]['news.readMore'] + '</a></div>';
+      grid.appendChild(article);
+    });
+    setNewsNotice('ok');
+  }catch(err){
+    // Fallback to static example cards, clearly labeled
+    grid.innerHTML =
+      '<article class="card"><span class="impact high" data-i18n="common.high">HIGH</span><h3>US inflation data could influence Fed expectations</h3><small>Example · Today</small><p>Example article for the initial version.</p></article>' +
+      '<article class="card"><span class="impact high" data-i18n="common.high">HIGH</span><h3>Federal Reserve policy outlook remains a key gold driver</h3><small>Example · Today</small><p>Example article for the initial version.</p></article>' +
+      '<article class="card"><span class="impact medium" data-i18n="common.medium">MEDIUM</span><h3>US dollar and Treasury yields remain important for XAUUSD</h3><small>Example · Yesterday</small><p>Example article for the initial version.</p></article>';
+    setNewsNotice('fail');
+  }
+}
+
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str || '';
+  return d.innerHTML;
+}
+
+fetchGoldNews();
+setInterval(fetchGoldNews, 5 * 60 * 1000);
+
+/* Apply initial language now that all render helpers are defined */
+applyLang(initialLang);
+</script>
+</body>
+</html>
